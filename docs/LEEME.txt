@@ -1,0 +1,192 @@
+MACROXEL | RESURTIDO INTELIGENTE
+Versión 1.15 · diciembre de 2026
+
+INICIO
+1. Extrae TODO el ZIP en una carpeta permanente.
+2. Abre index.html con Microsoft Edge o Google Chrome actualizado (también puedes usar ABRIR_MACROXEL.bat).
+3. Importa tu lista de resurtido y los catálogos de proveedores vigentes.
+   No se incluyen catálogos, listas, carritos ni pedidos precargados.
+4. Cada proveedor conserva su propio carrito e historial.
+   Los datos que importes se conservan en el almacenamiento local del navegador.
+   No se comparten automáticamente entre dispositivos, navegadores o carpetas.
+
+RESET
+El botón Reset solicita escribir RESET exactamente. Borra catálogos, referencias históricas PDV, lista de
+resurtido, carritos, historial, folios y datos locales de esta herramienta.
+No borra archivos XLSX/PDF descargados ni modifica otras aplicaciones.
+Cancelar o escribir una palabra distinta conserva todos los datos.
+
+IMPORTAR EXCEL
+Cargar catálogo de proveedor: introduce nombre y fecha. Selecciona el archivo XLSX.
+Revisa la hoja y encabezados, asigna código, nombre, precio y existencia.
+El sistema detecta precios por día, combos y descuentos cuando los datos existen.
+Cargar mi lista de resurtido: importa el reporte de Macroxel con código, producto,
+pedido sugerido, existencia y costos. Se usa la hoja general, no las duplicadas
+por proveedor. La lista se reemplaza cuando importas otra; los pedidos históricos
+de una lista anterior no se descuentan de la nueva.
+Las coincidencias de resurtido se realizan por código exacto.
+No se asigna abasto automáticamente si el stock no se informa.
+
+CARGAR RESPALDO PDV (1.9)
+1. Pulsa «Cargar respaldo PDV». Elige el archivo JSON o respaldo .mxbak del
+   punto de venta Macroxel. También admite JSON comprimido con gzip.
+2. Pulsa «Leer Kardex». Revisa cuántos movimientos, entradas válidas,
+   productos y proveedores se detectaron.
+3. Pulsa «Guardar costos y comparar». Se reemplaza únicamente el historial
+   de costos importado, conservando los catálogos Excel, carritos e historial
+   de pedidos. Puedes cargar un nuevo respaldo cuando quieras actualizarlo.
+4. En Catálogo y búsqueda, filtra por proveedor, por «Costos históricos PDV»
+   o por tu lista de resurtido. En Comparar proveedores, consulta el último
+   costo de cada proveedor junto a precios de sus catálogos.
+5. «Ver costo» muestra fecha de la última compra, costo mínimo y máximo,
+   promedio ponderado por cantidad y registros de compra.
+
+Los respaldos completos con base operativa SQLite se leen directamente de
+la tabla kardex_movimientos. Los JSON con copia de Kardex se leen desde esa
+copia (puede ser un historial parcial). No se mezclan fuentes duplicadas.
+Solo conserva entradas de compra con código, proveedor, nombre, fecha,
+cantidad positiva y costo unitario positivo. Excluye ventas, cancelaciones,
+transferencias internas y registros inválidos. Las variantes del nombre
+de proveedor se mantienen separadas salvo diferencias de mayúsculas,
+acentos o espacios. No combina códigos distintos ni completa faltantes.
+Los costos son referencias históricas, no precios vigentes de compra,
+promociones ni existencias disponibles. No se agregan automáticamente a
+carritos ni a la propuesta de abasto; carga el Excel vigente para hacer
+un pedido. No se importa el respaldo completo al almacenamiento: solamente
+los costos resumidos por proveedor y código. Todo se procesa localmente.
+La herramienta no requiere internet. El archivo original no se modifica.
+
+COMBOS Y ANÁLISIS
+En Promoción combo se muestran piezas pagadas, gratis, total, costo individual
+y costo promedio por pieza. En Análisis de descuentos, Resurtido con y sin combos
+muestra el precio individual vigente y promedio del combo, inversión y ahorro.
+Un combo 5+1 cubre seis piezas; uno 3x2 cubre tres pagando dos. Si el regalo es otro
+producto, se cuenta con su propio código; el promedio es combinado. La simulación
+usa solo stock informado y no acumula descuentos. Confirma condiciones y vigencia.
+Puedes permitir mayor inversión cuando un combo disminuye el costo unitario.
+No se garantiza un óptimo global cuando las promociones compiten por el mismo stock.
+
+PEDIDO FINAL
+Finalizar: registra el pedido y abre dos botones de descarga directa, PDF y Excel.
+Cada documento se guarda por separado, sin ZIP. El carrito activo se vacía solo
+si el pedido quedó guardado; los archivos también se pueden descargar del historial.
+Cada combo aparece en una sola fila: cantidad pagadas + gratis (p. ej. 3 + 1).
+Si hay regalo distinto, aparece su nombre y código en esa misma partida.
+Precio sin combo, precio pagado (Excel), promedio por pieza recibida y total real.
+El promedio no se multiplica por las piezas pagadas: el total usa precio pagado
+por número de piezas pagadas. El Excel conserva fórmulas y cantidades auxiliares.
+La segunda hoja "No encontrados" agrupa por proveedor los códigos ausentes de las
+listas cargadas o con stock cero e indica pedido sugerido y pendiente global.
+El anexo no es una afirmación de que el proveedor carezca del producto fuera de su
+lista capturada. La disponibilidad desconocida requiere confirmar con el proveedor.
+Por defecto el PDF contiene solo el pedido del proveedor, listo para enviar.
+Marca "Incluir faltantes en PDF (uso interno)" si también quieres el anexo en ese PDF.
+Ese anexo puede ocupar varias páginas: no lo envíes al proveedor.
+Los pedidos históricos de versiones anteriores siguen siendo legibles; su costo
+individual histórico se basa en el precio que quedó registrado.
+
+VISTA GLOBAL DE CATÁLOGOS Y COMPARACIÓN (1.7)
+Catálogo y búsqueda inicia en Todos los proveedores. La columna Proveedor
+identifica cada cotización y sus existencias, precio y promoción. El filtro
+superior permite ver un proveedor; Limpiar filtros vuelve a mostrar todos.
+Comparar proveedores muestra todos los códigos desde el primer momento, incluso
+los que tienen un solo proveedor. Busca por nombre o código para filtrar.
+Usa Anterior/Siguiente o Ir a página para recorrer todos los resultados.
+En ambas vistas, Mostrar permite alternar Todos los productos o Solo mi lista
+de resurtido (se habilita al importar la lista). Se cruza por código exacto.
+Al agregar un producto o combo, se añade al carrito de su proveedor.
+El carrito se muestra exclusivamente en Carrito de compras. Puedes abrirlo
+desde Mi lista de resurtido y usar su selector para cambiar de proveedor.
+Análisis e historial siguen siendo por proveedor.
+
+PDF Y EXCEL (1.7)
+Al final de la orden se presenta la suma de los valores mostrados en PROM./PZA.
+Esta suma no pondera por cantidad: es una referencia, no el importe de compra.
+También se muestra el promedio real por pieza recibida (total pagado / piezas
+recibidas). TOTAL MXN continúa siendo el importe real estimado a pagar.
+
+
+COMBOS EN EL CARRITO Y EN LOS PEDIDOS (1.8)
+- La opción «Permitir mayor inversión si el combo reduce el costo de las piezas
+  recibidas» se guarda por proveedor. Se puede activar en análisis o en el carrito.
+- Si ya agregaste piezas individuales, «Aplicar combos al carrito actual» las
+  convierte en promociones sin duplicar unidades ni quitar cobertura solicitada.
+- Agregar resurtido optimizado también tiene en cuenta las piezas ya en el carrito.
+- Si preparas un PDF, Excel o finalizas con esa preferencia activa, se revisan las
+  promociones aplicables. Se pide confirmar el total, piezas y diferencia de inversión
+  antes de sustituir las partidas. Cancelar no genera el documento.
+- No se asume existencia desconocida: la compra y el regalo requieren stock informado,
+  catálogo vigente y condiciones reconocibles. Confirma con el proveedor.
+- En PDF y Excel los combos se colocan al inicio, en una sola partida con las
+  cantidades pagadas + gratis, costo promedio y total efectivo. Los documentos
+  indican también el número de combos incluidos.
+- Los pedidos finalizados conservan las partidas con las que fueron registrados.
+  No se cambian compras históricas sin intervención. Para un pedido que todavía no
+  has enviado, prepara de nuevo el carrito aplicando las promociones.
+
+PRODUCTOS NO ENCONTRADOS (1.10)
+Pulsa el botón superior para consultar los códigos ausentes o con existencia
+cero en los catálogos importados, agrupados por proveedor o sin disponibilidad
+en ninguno de los proveedores cargados. Los costos históricos PDV no cuentan
+como catálogo vigente. Existencias no informadas no equivalen a cero.
+Busca por producto/código; Descargar PDF exporta toda la consulta filtrada.
+Enviar PDF abre la opción de compartir un archivo del dispositivo si es compatible;
+en otros dispositivos descarga el PDF directamente. No finaliza ni cambia el pedido.
+
+DISEÑO AZUL Y CANTIDADES EDITABLES (1.11)
+Mi lista de resurtido usa cuatro columnas: producto, cantidad solicitada,
+proveedor(es)/abasto y total/ganancia. La cantidad solicitada es el objetivo
+total para el producto; se descuenta lo que ya está en carritos o pedidos.
+Edita enteros de 0 a 999999, guardados localmente; el sugerido original
+se conserva como referencia. Cero excluye nuevas compras de ese código.
+El botón de cada fila agrega solo las piezas disponibles que faltan.
+El filtro Toda mi lista permite editar códigos faltantes, ya surtidos o en cero.
+En dispositivos estrechos las cuatro columnas se distribuyen en tarjetas.
+
+PDF DE FALTANTES Y CARRITOS EN COMPARACIÓN (1.12)
+El PDF de productos no encontrados sustituye Pendiente por una casilla Surtido
+para marcar con una X. Las casillas pueden anotarse a mano si se imprime, o
+activarse en un visor compatible con formularios PDF. No modifican el pedido
+ni los datos guardados. El Excel y la consulta en pantalla conservan Pendiente.
+Comparar proveedores muestra Pzs en carrito de cada proveedor y Total en carritos
+por código, en tiempo real. Incluye piezas de regalo de los combos en su código
+correspondiente. Las referencias históricas no tienen carrito propio.
+
+NUMERACIÓN Y CARGAS EN HISTORIAL (1.13)
+Todos los PDF y hojas Excel incluyen N.º a la izquierda, consecutivo por listado.
+El número continúa al cambiar de página y el anexo de no encontrados inicia
+su propia secuencia. Los combos de una sola partida mantienen un solo número.
+Los tres botones de carga se encuentran únicamente en Historial de pedidos.
+Ese apartado está disponible también en una instalación sin catálogos ni pedidos.
+
+COMPRA LIBRE Y GRÁFICAS COMPARATIVAS (1.14)
+La pestaña Carrito de compras concentra todos los carritos, con un buscador
+independiente de la lista de resurtido. Busca nombre o código, revisa todos los
+proveedores de un código coincidente, indica piezas y pulsa Agregar. Se muestran
+precio aplicado, disponibilidad descontando lo que ya está en el carrito del
+proveedor, y piezas agregadas, incluidos regalos. Los proveedores mantienen
+pedidos separados; cambia el proveedor del carrito o usa los botones de carritos
+en preparación. El total de todos los pedidos es informativo. Finalizar, PDF y
+Excel corresponden al proveedor seleccionado; los archivos se descargan por
+separado y los pedidos finalizados quedan en Historial.
+Incluso sin lista de resurtido, puedes comprar con los catálogos importados.
+Si aún no hay catálogos, el panel indica cómo ir a Historial. Se conservan los
+datos locales, numeración de documentos, casillas de faltantes y combos de v1.13.
+El carrito ya no aparece en Análisis de descuentos. Se incorporan gráficas de
+códigos con menor precio, inversión de una canasta común, ofertas en la fecha
+seleccionada y disponibilidad de catálogo. Los empates cuentan para cada
+proveedor; la comparación de precio requiere código verificado, lista vigente
+y existencia positiva. No se presentan costos históricos como ofertas.
+No hay integración con Google Drive. La herramienta funciona en el navegador
+y conserva sus datos en almacenamiento local, como las versiones anteriores.
+
+
+CARRITO AMPLIO Y BUSCADOR DESPLEGABLE (1.15)
+La pestaña Carrito de compras conserva solamente el buscador encima del pedido.
+No se carga ni muestra un listado general de productos. Escribe un nombre o
+código; aparecerán las coincidencias de todos los proveedores en un panel
+temporal. Elige cantidad y proveedor. Tras agregar, el buscador se limpia y
+la lista desaparece automáticamente. Puedes cerrar con Esc, Cerrar o Limpiar.
+El carrito ocupa todo el ancho; cada partida muestra producto, código, precio,
+cantidad, total y eliminación. Los pedidos siguen separados por proveedor.
+Se conservan todas las demás funciones de la versión 1.14.
